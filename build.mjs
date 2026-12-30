@@ -8,7 +8,8 @@ const read = dir => fs.readdirSync(dir).filter(f => f.endsWith(".html")).map(f =
 const posts = read("content/posts").sort((a, b) => b.date.localeCompare(a.date));
 const pages = read("content/pages");
 const cats = [["sidehustles", "Side Hustles"], ["budgeting", "Budgeting"], ["financialliteracy", "Financial Literacy"], ["moneyhacks", "Money Hacks"]];
-const signup = site.signupEmbed || `<p class="note">Email signup is being moved. Check back soon.</p>`;
+const form = site.signupEmbed || `<p class="note">Email signup is being moved. Check back soon.</p>`;
+const signup = `<section class="free band" id="free"><img src="/images/ebony-thinking.jpg" alt="Ebony thinking it over" loading="lazy"><div><p class="eyebrow">Did someone say free?</p><h2>50 side hustles you can start this weekend</h2><ul><li>A free ebook (worth $19)</li><li>Extra bonus tip found in Side Hustle #34</li><li>A mix of creative, remote and low-cost ideas</li></ul>${form}</div></section>`;
 const contact = site.contactEmail ? `<p><a class="button" href="mailto:${esc(site.contactEmail)}">Email me</a></p>` : `<p class="note">The contact form is being moved. Check back soon.</p>`;
 const forms = h => h.replace(/<div data-form="(\d+)"><\/div>/g, (_, id) => id === "691" ? contact : signup);
 const urls = [];
@@ -19,18 +20,18 @@ function write(path, title, main, { description = "", image = "" } = {}) {
 <title>${esc(title)}</title><meta name="description" content="${esc(description)}"><link rel="canonical" href="${site.url}${path}">
 <meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}">${image ? `<meta property="og:image" content="${site.url}${image}">` : ""}
 <link rel="stylesheet" href="/style.css"></head><body>
-<header><a class="logo" href="/">${site.name}</a><nav>${nav}</nav></header><main>${main}</main>
+<header><div class="wrap"><a class="logo" href="/">The Side Hustle <em>Lady</em></a><nav>${nav}<a class="button" href="/#free">Free ebook</a></nav></div></header><main>${main}</main>
 <footer><nav>${nav}<a href="${site.pinterest}">Pinterest</a></nav><p>&copy; ${new Date().getFullYear()} TheSideHustleLady.com</p></footer></body></html>`);
   urls.push(path);
 }
-const cards = list => `<div class="grid">${list.map(p => `<a class="card" href="/${p.slug}/">${p.image ? `<img src="${p.image}" alt="${esc(p.imageAlt)}" loading="lazy">` : ""}<h3>${esc(p.title)}</h3><p>${esc(p.description)}</p></a>`).join("")}</div>`;
+const cards = list => `<div class="grid">${list.map(p => `<a class="card" href="/${p.slug}/">${p.image ? `<img src="${p.image}" alt="${esc(p.imageAlt)}" loading="lazy">` : ""}<span class="tag">${esc(p.categories[0]?.name || "")}</span><h3>${esc(p.title)}</h3><p>${esc(p.description)}</p></a>`).join("")}</div>`;
 fs.rmSync("dist", { recursive: true, force: true });
 fs.cpSync("public", "dist", { recursive: true });
 for (const p of posts) write(`/${p.slug}/`, p.seoTitle && !p.seoTitle.includes("%%") ? p.seoTitle : `${p.title} - ${site.name}`,
   `<article><h1>${esc(p.title)}</h1>${p.image ? `<img src="${p.image}" alt="${esc(p.imageAlt)}">` : ""}${forms(p.body)}</article>`, p);
 for (const p of pages.filter(p => !["home", "blog"].includes(p.slug)))
-  write(`/${p.slug}/`, `${p.title} - ${site.name}`, `<article>${forms(p.body)}</article>`, p);
-write("/", site.name, fs.readFileSync("src/home.html", "utf8").replace("{{signup}}", signup) + `<h2>Latest posts</h2>${cards(posts.slice(0, 6))}`,
+  write(`/${p.slug}/`, `${p.title} - ${site.name}`, p.slug === "about" ? forms(p.body) : `<article><h1>${esc(p.title)}</h1>${forms(p.body.replace(/<h1[\s\S]*?<\/h1>/g, ""))}</article>`, p);
+write("/", site.name, fs.readFileSync("src/home.html", "utf8").replace("{{signup}}", () => signup).replace("{{posts}}", () => cards(posts.slice(0, 6))),
   { description: pages.find(p => p.slug === "home")?.description });
 write("/blog/", `Blog - ${site.name}`, `<h1>Blog</h1><input id="q" type="search" placeholder="Search posts" aria-label="Search posts">${cards(posts)}
 <script>q.oninput=()=>document.querySelectorAll(".card").forEach(c=>c.hidden=!c.textContent.toLowerCase().includes(q.value.toLowerCase()))</script>`);
