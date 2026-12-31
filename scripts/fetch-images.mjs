@@ -1,4 +1,4 @@
-// Copies every referenced image from the old site into public/, keeping the same paths.
+// Copies every referenced image from the old site into public/, keeping the same paths. Failed downloads are listed in the log.
 import fs from "node:fs";
 import path from "node:path";
 const text = ["content/posts", "content/pages"].flatMap(d => fs.readdirSync(d).map(f => fs.readFileSync(`${d}/${f}`, "utf8"))).join("\n");
