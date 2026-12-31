@@ -50,10 +50,8 @@ article{max-width:740px;margin:auto}article h1{font-size:clamp(36px,5vw,58px)}ar
 .press.band{padding-left:0;padding-right:0}.marquee{overflow:hidden;margin:14px 0 6px}
 .track{display:flex;width:max-content;animation:press 45s linear infinite}
 .track ul{display:flex;list-style:none;margin:0;padding:0}.track li{margin:0 36px;white-space:nowrap;font:600 30px/1.4 Fraunces,Georgia,serif}
-.press:hover .track,.press.paused .track{animation-play-state:paused}
-.pause{background:none;border:0;color:#fff;font:inherit;font-size:14px;text-decoration:underline;cursor:pointer;padding:8px 12px}
 @keyframes press{to{transform:translateX(-50%)}}
-@media(prefers-reduced-motion:reduce){.track{animation:none;width:auto}.track ul{flex-wrap:wrap;justify-content:center}.track ul[aria-hidden],.pause{display:none}}
+@media(prefers-reduced-motion:reduce){.track{animation:none;width:auto}.track ul{flex-wrap:wrap;justify-content:center}.track ul[aria-hidden]{display:none}}
 .free img.cover{border-radius:10px;box-shadow:0 18px 40px rgb(31 27 24/.22);width:min(100%,340px);margin:auto;transform:rotate(-2deg)}
 /* Footer */
 main:has(>.free:last-child){padding-bottom:0}
@@ -69,3 +67,4 @@ main:has(>.free:last-child){padding-bottom:0}
 .site .fine a{color:#fff;text-underline-offset:3px}.site .fine a:hover{color:var(--gold)}
 .stats{display:grid;grid-template-columns:auto 1fr auto;gap:20px 30px;margin:26px 0}.stats p{margin:0;font-size:17px;line-height:1.4}.stats strong{font-size:36px;line-height:1.25;white-space:nowrap}.stats p:first-child{max-width:160px}
 @media(max-width:1120px){.stats{grid-template-columns:1fr 1fr}.stats p:last-child{grid-column:1/-1}}
+.offer{background:var(--sand);border-radius:24px;padding:32px 32px 12px;margin:48px 0;text-align:center}article .offer h2{font-size:30px;margin:8px 0}.offer p{margin:0}
