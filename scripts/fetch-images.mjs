@@ -8,7 +8,7 @@ for (const p of found) {
   const dest = path.join("public", decodeURI(p));
   if (fs.existsSync(dest)) continue;
   const res = await fetch("https://thesidehustlelady.com" + p).catch(() => null);
-  if (!res?.ok || res.headers.get("content-type")?.startsWith("text/html")) { console.log("FAILED", p); failed++; continue; }
+  if (!res?.ok || res.headers.get("content-type")?.startsWith("text/html")) { console.log("FAILED", res?.status ?? "no response", res?.headers.get("content-type") ?? "", p); failed++; continue; }
   fs.mkdirSync(path.dirname(dest), { recursive: true });
   fs.writeFileSync(dest, Buffer.from(await res.arrayBuffer()));
 }
