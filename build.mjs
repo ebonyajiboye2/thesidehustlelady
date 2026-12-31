@@ -22,7 +22,8 @@ const forms = h => h.replace(/<div data-form="(\d+)"><\/div>/g, (_, id) => id ==
 const offer = `<aside class="offer" id="free"><p class="eyebrow">Free ebook</p><h2>50 side hustles you can start this weekend</h2><p>Tell me where to send it and I'll email you a copy.</p>${form}</aside>`;
 // Puts the signup box before the heading nearest the middle of a post, never between two headings in a row.
 const withOffer = h => {
-  const at = [...h.matchAll(/<h2[\s>]/g)].map(m => m.index).filter(i => i > h.length * .2 && !/<\/h[1-6]>\s*$/.test(h.slice(0, i)));
+  const near = tag => [...h.matchAll(tag)].map(m => m.index).filter(i => i > h.length * .25 && i < h.length * .75 && !/<\/h[1-6]>\s*$/.test(h.slice(0, i)));
+  const h2 = near(/<h2[\s>]/g), at = h2.length ? h2 : near(/<h3[\s>]/g);
   if (!at.length) return h + offer;
   const i = at.reduce((a, b) => Math.abs(b - h.length / 2) < Math.abs(a - h.length / 2) ? b : a);
   return h.slice(0, i) + offer + h.slice(i);
@@ -47,10 +48,16 @@ function write(path, title, main, { description = "", image = "" } = {}) {
   urls.push(path);
 }
 const cards = list => `<div class="grid">${list.map(p => `<a class="card" href="/${p.slug}/">${p.image ? `<img src="${thumb(p)}" alt="${esc(p.imageAlt)}" loading="lazy">` : ""}<span class="tag">${esc(p.categories[0]?.name || "")}</span><h3>${esc(p.title)}</h3><p>${esc(p.description)}</p></a>`).join("")}</div>`;
+const day = d => new Date(d + "T12:00:00Z").toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" });
+const byline = p => `<p class="byline">By <a href="/about/">Ebony</a> &middot; ${p.updated ? `Updated <time datetime="${p.updated}">${day(p.updated)}</time>` : `<time datetime="${p.date}">${day(p.date)}</time>`}</p>`;
+const related = p => {
+  const list = (p.related || []).map(s => posts.find(x => x.slug === s)).filter(Boolean);
+  return list.length ? `<section class="related"><h2>Keep reading</h2>${cards(list)}</section>` : "";
+};
 fs.rmSync("dist", { recursive: true, force: true });
 fs.cpSync("public", "dist", { recursive: true });
-for (const p of posts) write(`/${p.slug}/`, p.seoTitle && !p.seoTitle.includes("%%") ? p.seoTitle : `${p.title} - ${site.name}`,
-  `<article><h1>${esc(p.title)}</h1>${p.image ? `<img src="${p.image}" alt="${esc(p.imageAlt)}">` : ""}${withOffer(forms(p.body))}</article>`, p);
+for (const p of posts) write(`/${p.slug}/`, p.seoTitle && !p.seoTitle.includes("%%") ? p.seoTitle : p.title,
+  `<article><h1>${esc(p.title)}</h1>${byline(p)}${p.image ? `<img src="${p.image}" alt="${esc(p.imageAlt)}">` : ""}${withOffer(forms(p.body))}</article>${related(p)}<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@type": "BlogPosting", headline: p.title, description: p.description, image: p.image ? site.url + p.image : undefined, datePublished: p.date, dateModified: p.updated || p.date, mainEntityOfPage: `${site.url}/${p.slug}/`, author: { "@type": "Person", name: "Ebony", url: `${site.url}/about/` }, publisher: { "@type": "Organization", name: site.name, url: site.url } }).replace(/</g, "\\u003c")}</script>`, p);
 for (const p of pages.filter(p => !["home", "blog"].includes(p.slug)))
   write(`/${p.slug}/`, `${p.title} - ${site.name}`, p.slug === "about" ? forms(p.body) : `<article><h1>${esc(p.title)}</h1>${forms(p.body.replace(/<h1[\s\S]*?<\/h1>/g, ""))}</article>`, p);
 write("/", site.name, fs.readFileSync("src/home.html", "utf8").replace("{{signup}}", () => signup).replace("{{posts}}", () => cards(posts.slice(0, 6))),
