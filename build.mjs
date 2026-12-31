@@ -27,7 +27,7 @@ function write(path, title, main, { description = "", image = "" } = {}) {
 <nav aria-labelledby="f1"><h2 id="f1">Explore</h2><a href="/">Home</a><a href="/blog/">Blog</a><a href="/about/">About</a><a href="/contact/">Contact</a></nav>
 <nav aria-labelledby="f2"><h2 id="f2">Topics</h2>${cats.map(([s, n]) => `<a href="/category/${s}/">${n}</a>`).join("")}</nav>
 <div class="freebie"><h2>Free ebook</h2><p>50 side hustles you can start this weekend.</p><a class="button" href="/#free">Get the ebook</a></div></div>
-<div class="fine"><p>I'm not a certified financial advisor. Everything I share comes from my own experience and research.</p><p>&copy; ${new Date().getFullYear()} The Side Hustle Lady</p></div></footer></body></html>`);
+<div class="fine"><p>I'm not a certified financial advisor. Everything I share comes from my own experience and research.</p><p><a href="/privacy-policy/">Privacy Policy</a> &nbsp; &copy; ${new Date().getFullYear()} The Side Hustle Lady</p></div></footer></body></html>`);
   urls.push(path);
 }
 const cards = list => `<div class="grid">${list.map(p => `<a class="card" href="/${p.slug}/">${p.image ? `<img src="${p.image}" alt="${esc(p.imageAlt)}" loading="lazy">` : ""}<span class="tag">${esc(p.categories[0]?.name || "")}</span><h3>${esc(p.title)}</h3><p>${esc(p.description)}</p></a>`).join("")}</div>`;
