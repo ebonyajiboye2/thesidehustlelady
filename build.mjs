@@ -9,20 +9,21 @@ const posts = read("content/posts").sort((a, b) => b.date.localeCompare(a.date))
 const pages = read("content/pages");
 const cats = [["sidehustles", "Side Hustles"], ["budgeting", "Budgeting"], ["financialliteracy", "Financial Literacy"], ["moneyhacks", "Money Hacks"]];
 const form = site.signupEmbed || `<p class="note">Email signup is being moved. Check back soon.</p>`;
-const signup = `<section class="free band" id="free"><img src="/images/ebony-thinking.jpg" alt="Ebony thinking it over" loading="lazy"><div><p class="eyebrow">Did someone say free?</p><h2>50 side hustles you can start this weekend</h2><ul><li>A free ebook (worth $19)</li><li>Extra bonus tip found in Side Hustle #33</li><li>A mix of creative, remote and low-cost ideas</li></ul>${form}</div></section>`;
+const signup = `<section class="free band" id="free"><img class="cover" src="/images/ebook-cover.jpg" width="1020" height="1320" alt="Cover of the free ebook, 50 Side Hustles You Can Start This Weekend" loading="lazy"><div><p class="eyebrow">Did someone say free?</p><h2>50 side hustles you can start this weekend</h2><ul><li>A free ebook (worth $19)</li><li>Extra bonus tip found in Side Hustle #33</li><li>A mix of creative, remote and low-cost ideas</li></ul>${form}</div></section>`;
 const contact = `<form class="contact" action="/api/contact" method="post"><label>Your name<input name="name" autocomplete="name" maxlength="100" required></label><label>Your email<input name="email" type="email" autocomplete="email" maxlength="254" required></label><label>Message<textarea name="message" rows="7" maxlength="5000" required></textarea></label><label class="trap" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label><button class="button">Send message</button><p class="status" role="status"></p></form>
 <script>document.querySelector("form.contact").addEventListener("submit",async e=>{e.preventDefault();const f=e.target,b=f.querySelector("button"),s=f.querySelector(".status");b.disabled=true;s.textContent="Sending...";try{const r=await fetch(f.action,{method:"POST",body:new FormData(f)}),d=await r.json();s.textContent=d.message;if(d.ok)f.reset()}catch{s.textContent="Sorry, your message couldn't be sent. Please try again later."}b.disabled=false})</script>`;
 const forms = h => h.replace(/<div data-form="(\d+)"><\/div>/g, (_, id) => id === "691" ? contact : signup);
 const urls = [];
 function write(path, title, main, { description = "", image = "" } = {}) {
   const nav = `<a href="/">Home</a><a href="/blog/">Blog</a>${cats.map(([s, n]) => `<a href="/category/${s}/">${n}</a>`).join("")}<a href="/about/">About</a><a href="/contact/">Contact</a>`;
-  const headerNav = `<a href="/">Home</a><a href="/blog/">Blog</a><a href="/about/">About</a><a href="/contact/">Contact</a>`;
+  const headerNav = `<a href="/">Home</a><div class="menu"><a href="/blog/">Blog</a><button type="button" aria-expanded="false" aria-controls="blog-menu" aria-label="Show blog categories"></button><div id="blog-menu">${cats.map(([s, n]) => `<a href="/category/${s}/">${n}</a>`).join("")}</div></div><a href="/about/">About</a><a href="/contact/">Contact</a>`;
   fs.mkdirSync(`dist${path}`, { recursive: true });
   fs.writeFileSync(`dist${path}index.html`, `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(title)}</title><meta name="description" content="${esc(description)}"><link rel="canonical" href="${site.url}${path}">
 <meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}">${image ? `<meta property="og:image" content="${site.url}${image}">` : ""}
 <link rel="stylesheet" href="/style.css"></head><body>
-<header><div class="wrap"><a class="logo" href="/">The Side Hustle <em>Lady</em></a><nav>${headerNav}</nav></div></header><main>${main}</main>
+<header><div class="wrap"><a class="logo" href="/">The Side Hustle <em>Lady</em></a><nav>${headerNav}</nav></div></header>
+<script>{const m=document.querySelector(".menu"),b=m.querySelector("button"),set=o=>{m.classList.toggle("open",o);b.setAttribute("aria-expanded",o)};b.onclick=()=>set(!m.classList.contains("open"));document.addEventListener("click",e=>m.contains(e.target)||set(false));m.addEventListener("keydown",e=>{if(e.key==="Escape"){set(false);b.focus()}});m.addEventListener("focusout",e=>m.contains(e.relatedTarget)||set(false))}</script><main>${main}</main>
 <footer><nav>${nav}<a href="${site.pinterest}">Pinterest</a></nav><p>&copy; ${new Date().getFullYear()} TheSideHustleLady.com</p></footer></body></html>`);
   urls.push(path);
 }
