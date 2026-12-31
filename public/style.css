@@ -57,7 +57,7 @@ article{max-width:740px;margin:auto}article h1{font-size:clamp(36px,5vw,58px)}ar
 main:has(>.free:last-child){padding-bottom:0}
 .site{background:var(--ink);color:#e9e1d6;font-size:17px;line-height:1.55;margin-top:60px}main:has(>.free:last-child)+.site{margin-top:0}
 .site .cols{max-width:1180px;margin:auto;padding:68px 20px 52px;display:grid;grid-template-columns:1.7fr .8fr 1fr 1.3fr;gap:48px}
-.site .logo{color:#fff;font-size:32px;line-height:1.15}.site .logo em{color:#ff7fa5}.site .about p{max-width:300px;margin:14px 0 18px}
+.site .logo{color:#fff;font-size:32px;line-height:1.15}.site .logo em{color:var(--pink)}.site .about p{max-width:300px;margin:14px 0 18px}
 .site h2{font:700 14px/1.4 "DM Sans",system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin:6px 0 16px}
 .site nav{display:block}.site nav a{display:block;width:fit-content;font-size:17px;color:#fff;padding:5px 0}
 .site nav a:hover,.site .pin:hover{color:var(--gold);text-decoration:underline;text-underline-offset:4px}.site .pin{color:#fff;font-weight:600;text-underline-offset:4px}
