@@ -15,12 +15,13 @@ const forms = h => h.replace(/<div data-form="(\d+)"><\/div>/g, (_, id) => id ==
 const urls = [];
 function write(path, title, main, { description = "", image = "" } = {}) {
   const nav = `<a href="/">Home</a><a href="/blog/">Blog</a>${cats.map(([s, n]) => `<a href="/category/${s}/">${n}</a>`).join("")}<a href="/about/">About</a><a href="/contact/">Contact</a>`;
+  const headerNav = `<a href="/">Home</a><a href="/blog/">Blog</a><a href="/about/">About</a><a href="/contact/">Contact</a>`;
   fs.mkdirSync(`dist${path}`, { recursive: true });
   fs.writeFileSync(`dist${path}index.html`, `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(title)}</title><meta name="description" content="${esc(description)}"><link rel="canonical" href="${site.url}${path}">
 <meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}">${image ? `<meta property="og:image" content="${site.url}${image}">` : ""}
 <link rel="stylesheet" href="/style.css"></head><body>
-<header><div class="wrap"><a class="logo" href="/">The Side Hustle <em>Lady</em></a><nav>${nav}<a class="button" href="/#free">Free ebook</a></nav></div></header><main>${main}</main>
+<header><div class="wrap"><a class="logo" href="/">The Side Hustle <em>Lady</em></a><nav>${headerNav}</nav></div></header><main>${main}</main>
 <footer><nav>${nav}<a href="${site.pinterest}">Pinterest</a></nav><p>&copy; ${new Date().getFullYear()} TheSideHustleLady.com</p></footer></body></html>`);
   urls.push(path);
 }
