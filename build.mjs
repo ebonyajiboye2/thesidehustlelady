@@ -15,7 +15,6 @@ const contact = `<form class="contact" action="/api/contact" method="post"><labe
 const forms = h => h.replace(/<div data-form="(\d+)"><\/div>/g, (_, id) => id === "691" ? contact : signup);
 const urls = [];
 function write(path, title, main, { description = "", image = "" } = {}) {
-  const nav = `<a href="/">Home</a><a href="/blog/">Blog</a>${cats.map(([s, n]) => `<a href="/category/${s}/">${n}</a>`).join("")}<a href="/about/">About</a><a href="/contact/">Contact</a>`;
   const headerNav = `<a href="/">Home</a><div class="menu"><a href="/blog/">Blog</a><button type="button" aria-expanded="false" aria-controls="blog-menu" aria-label="Show blog categories"></button><div id="blog-menu">${cats.map(([s, n]) => `<a href="/category/${s}/">${n}</a>`).join("")}</div></div><a href="/about/">About</a><a href="/contact/">Contact</a>`;
   fs.mkdirSync(`dist${path}`, { recursive: true });
   fs.writeFileSync(`dist${path}index.html`, `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -24,7 +23,11 @@ function write(path, title, main, { description = "", image = "" } = {}) {
 <link rel="stylesheet" href="/style.css"></head><body>
 <header><div class="wrap"><a class="logo" href="/">The Side Hustle <em>Lady</em></a><nav>${headerNav}</nav></div></header>
 <script>{const m=document.querySelector(".menu"),b=m.querySelector("button"),set=o=>{m.classList.toggle("open",o);b.setAttribute("aria-expanded",o)};b.onclick=()=>set(!m.classList.contains("open"));document.addEventListener("click",e=>m.contains(e.target)||set(false));m.addEventListener("keydown",e=>{if(e.key==="Escape"){set(false);b.focus()}});m.addEventListener("focusout",e=>m.contains(e.relatedTarget)||set(false))}</script><main>${main}</main>
-<footer><nav>${nav}<a href="${site.pinterest}">Pinterest</a></nav><p>&copy; ${new Date().getFullYear()} TheSideHustleLady.com</p></footer></body></html>`);
+<footer class="site"><div class="cols"><div class="about"><a class="logo" href="/">The Side Hustle <em>Lady</em></a><p>Real side hustles and money tips for women building something better.</p><a class="pin" href="${site.pinterest}">Follow me on Pinterest</a></div>
+<nav aria-labelledby="f1"><h2 id="f1">Explore</h2><a href="/">Home</a><a href="/blog/">Blog</a><a href="/about/">About</a><a href="/contact/">Contact</a></nav>
+<nav aria-labelledby="f2"><h2 id="f2">Topics</h2>${cats.map(([s, n]) => `<a href="/category/${s}/">${n}</a>`).join("")}</nav>
+<div class="freebie"><h2>Free ebook</h2><p>50 side hustles you can start this weekend.</p><a class="button" href="/#free">Get the ebook</a></div></div>
+<div class="fine"><p>I'm not a certified financial advisor. Everything I share comes from my own experience and research.</p><p>&copy; ${new Date().getFullYear()} The Side Hustle Lady</p></div></footer></body></html>`);
   urls.push(path);
 }
 const cards = list => `<div class="grid">${list.map(p => `<a class="card" href="/${p.slug}/">${p.image ? `<img src="${p.image}" alt="${esc(p.imageAlt)}" loading="lazy">` : ""}<span class="tag">${esc(p.categories[0]?.name || "")}</span><h3>${esc(p.title)}</h3><p>${esc(p.description)}</p></a>`).join("")}</div>`;
