@@ -68,3 +68,4 @@ main:has(>.free:last-child){padding-bottom:0}
 .stats{display:grid;grid-template-columns:auto 1fr auto;gap:20px 30px;margin:26px 0}.stats p{margin:0;font-size:17px;line-height:1.4}.stats strong{font-size:36px;line-height:1.25;white-space:nowrap}.stats p:first-child{max-width:160px}
 @media(max-width:1120px){.stats{grid-template-columns:1fr 1fr}.stats p:last-child{grid-column:1/-1}}
 .offer{background:var(--sand);border-radius:24px;padding:32px 32px 12px;margin:48px 0;text-align:center}article .offer h2{font-size:30px;margin:8px 0}.offer p{margin:0}
+body{overflow-x:clip}
